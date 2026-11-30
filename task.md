@@ -15,9 +15,9 @@ Lista de verificación ordenada secuencialmente por fases a partir de `spec.md`.
 
 ## Fase 2: Factorización LU y entrada reutilizable
 
-- [ ] **2.1 Algoritmo puro (`js/methods/lu.js`):** implementar Doolittle con pivoteo parcial ($P \cdot A = L \cdot U$) sin mutar entradas, detección de matriz singular con pivote relativo a `maxAbs` ($\lvert \text{pivote} \rvert \le \varepsilon \cdot \text{maxAbs}$), sustitución hacia adelante y hacia atrás, registro de `steps` hasta la columna fallida y verificación relativa ($\lVert P \cdot A - L \cdot U \rVert_\infty \le 10^{-9} \cdot \lVert P \cdot A \rVert_\infty$) siguiendo el contrato de la sección 4.5.
-- [ ] **2.2 Componente de entrada (`js/ui/matrixInput.js`):** crear generador y lector dinámico de matrices $A$, vectores $b$ y $x^{(0)}$ usando `<input type="text" inputmode="decimal">` con `<label>` o `aria-label` accesibles y validación vía `parseDecimalInput`.
-- [ ] **2.3 Controlador LU (`js/pages/luPage.js`):** conectar `lu.html`, renderizar teoría en KaTeX, cargar los 3 ejemplos precargados (estándar $2 \times 2$, pivoteo $3 \times 3$, singular), mostrar tarjeta de resumen, matrices $P, L, U$, vectores $y, x$, acordeón paso a paso y re-renderizar desde memoria al cambiar los decimales.
+- [x] **2.1 Algoritmo puro (`js/methods/lu.js`):** implementar Doolittle con pivoteo parcial ($P \cdot A = L \cdot U$) sin mutar entradas, detección de matriz singular con pivote relativo a `maxAbs` ($\lvert \text{pivote} \rvert \le \varepsilon \cdot \text{maxAbs}$), sustitución hacia adelante y hacia atrás, registro de `steps` hasta la columna fallida y verificación relativa ($\lVert P \cdot A - L \cdot U \rVert_\infty \le 10^{-9} \cdot \lVert P \cdot A \rVert_\infty$) siguiendo el contrato de la sección 4.5.
+- [x] **2.2 Componente de entrada (`js/ui/matrixInput.js`):** crear generador y lector dinámico de matrices $A$, vectores $b$ y $x^{(0)}$ usando `<input type="text" inputmode="decimal">` con `<label>` o `aria-label` accesibles y validación vía `parseDecimalInput`.
+- [x] **2.3 Controlador LU (`js/pages/luPage.js`):** conectar `lu.html`, renderizar teoría en KaTeX, cargar los 3 ejemplos precargados (estándar $2 \times 2$, pivoteo $3 \times 3$, singular), mostrar tarjeta de resumen, matrices $P, L, U$, vectores $y, x$, acordeón paso a paso y re-renderizar desde memoria al cambiar los decimales.
 
 ## Fase 3: Jacobi, Gauss-Seidel, tablas, gráficas y comparador
 
