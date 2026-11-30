@@ -30,14 +30,14 @@ Lista de verificación ordenada secuencialmente por fases a partir de `spec.md`.
 
 ## Fase 4: Newton-Raphson para sistemas no lineales
 
-- [ ] **4.1 Algoritmo puro (`js/methods/newtonRaphson.js`):**
+- [x] **4.1 Algoritmo puro (`js/methods/newtonRaphson.js`):**
   - Normalizar `ln(` a `log(` con `/\bln\s*\(/gi` y parsear con `math.parse`.
   - Validar `SymbolNode` contra variables activas y constantes (`pi`, `e`, `tau`, `phi`), excluyendo el nodo `fn` de cada `FunctionNode`.
   - Derivar el Jacobiano simbólico con `math.derivative`, generar LaTeX con `math.simplify(d).toTex()` (fallback `d.toTex()`) y compilar $F$ y $J$ una sola vez antes del bucle.
   - Aplicar reglas de dominio real finito (`typeof val === 'number' && Number.isFinite(val)`): si $\lVert F(x^{(0)}) \rVert_\infty < \text{tol}$, converger en $k = 0$ sin evaluar ni factorizar $J$; si falla dominio en $F(x^{(0)})$ o $J(x^{(0)})$, retornar `'invalid'` con `history: []`.
   - En cada iteración $k \ge 1$, resolver $J(x^{(k-1)}) \cdot \Delta = -F(x^{(k-1)})$ reutilizando `lu.js`, actualizar $x^{(k)}$, evaluar $F(x^{(k)})$, verificar dominio y cota de divergencia ($10^{15}$), registrar la entrada en `history` con `jacobianUsed` y `delta`, y revisar criterio de parada o `maxIter`. **Evaluar $J(x^{(k)})$ únicamente si el bucle va a continuar** al paso $k + 1$ (si falla su dominio, conservar la entrada válida $k$ en `history` y retornar `'diverged'`).
   - Garantizar la invariante `iterations = history.length - 1` en todo estado distinto de `'invalid'`.
-- [ ] **4.2 Controlador Newton-Raphson (`js/pages/newtonRaphsonPage.js`):** conectar `newton-raphson.html`, incluir guía de sintaxis, leer funciones sin normalizar comas, cargar los **4 ejemplos precargados** (sistema cuadrático, con `ln(x)`, Jacobiano singular y divergencia por dominio `ln(x)`, `y - 1` con $x^{(0)} = [10, 1]$), renderizar el Jacobiano simbólico en KaTeX, mostrar tabla con acordeón/desplegable por iteración $k \ge 1$ para `jacobianUsed` y `delta`, y gráfica dual de $\lVert \Delta \rVert_\infty$ y $\lVert F(x) \rVert_\infty$.
+- [x] **4.2 Controlador Newton-Raphson (`js/pages/newtonRaphsonPage.js`):** conectar `newton-raphson.html`, incluir guía de sintaxis, leer funciones sin normalizar comas, cargar los **4 ejemplos precargados** (sistema cuadrático, con `ln(x)`, Jacobiano singular y divergencia por dominio `ln(x)`, `y - 1` con $x^{(0)} = [10, 1]$), renderizar el Jacobiano simbólico en KaTeX, mostrar tabla con acordeón/desplegable por iteración $k \ge 1$ para `jacobianUsed` y `delta`, y gráfica dual de $\lVert \Delta \rVert_\infty$ y $\lVert F(x) \rVert_\infty$.
 
 ## Fase 5: Revisión final, despliegue y documentación
 
