@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Método de Gauss-Seidel — Métodos Numéricos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>Métodos Numéricos</strong>
+          <small>Análisis Numérico</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./index.html" class="nav-link">Inicio</a>
+        <a href="./lu.html" class="nav-link">Factorización LU</a>
+        <a href="./jacobi.html" class="nav-link">Jacobi</a>
+        <a href="./gauss-seidel.html" class="nav-link active" aria-current="page">Gauss-Seidel</a>
+        <a href="./newton-raphson.html" class="nav-link">Newton-Raphson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <header class="page-header">
+      <span class="eyebrow">Método iterativo con actualización en el sitio</span>
+      <h1>Método de Gauss-Seidel y comparador con Jacobi</h1>
+      <p class="text-muted">
+        Aprovecha de inmediato las componentes ya calculadas en la iteración actual y permite contrastar su velocidad de convergencia frente a Jacobi.
+      </p>
+    </header>
+
+    <section class="card theory-section" aria-labelledby="theory-title">
+      <h2 id="theory-title">Fundamento teórico</h2>
+      <p>
+        Al calcular la componente <code>i</code>-ésima en la iteración <code>k</code>, Gauss-Seidel utiliza los valores recién actualizados para los índices <code>j &lt; i</code>
+        y los de la iteración previa para <code>j &gt; i</code>:
+      </p>
+      <div class="formula-grid">
+        <div class="math-block" data-tex="x_i^{(k)} = \frac{b_i - \sum_{j < i} a_{ij} x_j^{(k)} - \sum_{j > i} a_{ij} x_j^{(k-1)}}{a_{ii}}">x_i^(k) = (b_i - ∑_{j&lt;i} a_{ij} x_j^(k) - ∑_{j&gt;i} a_{ij} x_j^(k-1)) / a_{ii}</div>
+      </div>
+      <p class="theory-note">
+        En sistemas estrictamente diagonalmente dominantes o simétricos definidos positivos, Gauss-Seidel converge garantizadamente y suele requerir menos iteraciones que Jacobi.
+      </p>
+    </section>
+
+    <section class="card input-section" aria-labelledby="input-title">
+      <div class="section-header-inline">
+        <div>
+          <h2 id="input-title">Datos de entrada</h2>
+          <p class="text-muted">Ejecuta Gauss-Seidel en solitario o compáralo directamente con Jacobi bajo los mismos parámetros.</p>
+        </div>
+        <div class="examples-bar" role="group" aria-label="Ejemplos precargados de Gauss-Seidel">
+          <span class="examples-label">Ejemplos:</span>
+          <button type="button" class="btn btn-chip" data-example="conv-3x3">Convergente 3×3</button>
+          <button type="button" class="btn btn-chip" data-example="comp-3x3">Comparador 3×3 (J diverge / GS converge)</button>
+        </div>
+      </div>
+
+      <form id="gauss-seidel-form" novalidate>
+        <div class="controls-row">
+          <div class="form-group">
+            <label for="matrix-size">Tamaño (n)</label>
+            <select id="matrix-size" name="matrixSize">
+              <option value="2">2 × 2</option>
+              <option value="3" selected>3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5">5 × 5</option>
+              <option value="6">6 × 6</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tol-input">Tolerancia (tol)</label>
+            <input type="text" id="tol-input" name="tolerance" inputmode="decimal" value="1e-6" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="max-iter-input">Máx. iteraciones</label>
+            <input type="number" id="max-iter-input" name="maxIter" min="1" max="1000" step="1" value="100">
+          </div>
+
+          <div class="form-group">
+            <label for="error-type-select">Tipo de error</label>
+            <select id="error-type-select" name="errorType">
+              <option value="Absoluto" selected>Absoluto</option>
+              <option value="Relativo">Relativo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="decimals-select">Decimales visibles</label>
+            <select id="decimals-select" name="decimals">
+              <option value="2">2 decimales</option>
+              <option value="3">3 decimales</option>
+              <option value="4">4 decimales</option>
+              <option value="5">5 decimales</option>
+              <option value="6" selected>6 decimales</option>
+              <option value="7">7 decimales</option>
+              <option value="8">8 decimales</option>
+              <option value="9">9 decimales</option>
+              <option value="10">10 decimales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="system-inputs-layout system-inputs-three">
+          <div id="matrix-a-container" class="matrix-panel" aria-label="Matriz de coeficientes A"></div>
+          <div id="vector-b-container" class="vector-panel" aria-label="Vector de términos independientes b"></div>
+          <div id="vector-x0-container" class="vector-panel" aria-label="Vector inicial x0"></div>
+        </div>
+
+        <div id="form-alerts" class="alerts-stack" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <button type="submit" id="btn-calculate" class="btn btn-primary">Calcular</button>
+          <button type="button" id="btn-compare" class="btn btn-accent">Comparar con Jacobi</button>
+          <button type="button" id="btn-clear" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" class="sr-only">Resultados de Gauss-Seidel</h2>
+
+      <div id="summary-card" class="card summary-card"></div>
+
+      <div id="comparison-card" class="card comparison-card" hidden></div>
+
+      <div id="table-card" class="card">
+        <h3>Tabla de iteraciones (Gauss-Seidel)</h3>
+        <div id="iterations-table-container" class="table-scroll-container"></div>
+      </div>
+
+      <div id="chart-card" class="card">
+        <div class="section-header-inline">
+          <h3 id="chart-heading">Evolución del error por iteración</h3>
+          <button type="button" id="btn-scale-toggle" class="btn btn-secondary btn-sm">Cambiar a escala logarítmica</button>
+        </div>
+        <p id="chart-notice" class="chart-notice" hidden></p>
+        <p id="chart-empty-message" class="empty-state" hidden></p>
+        <div id="chart-wrapper" class="chart-wrapper">
+          <canvas id="convergence-chart" aria-label="Gráfica de convergencia de Gauss-Seidel"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Método de Gauss-Seidel · Análisis Numérico</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="./js/pages/gaussSeidelPage.js"></script>
+</body>
+</html>

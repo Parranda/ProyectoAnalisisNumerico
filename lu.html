@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factorización LU — Métodos Numéricos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>Métodos Numéricos</strong>
+          <small>Análisis Numérico</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./index.html" class="nav-link">Inicio</a>
+        <a href="./lu.html" class="nav-link active" aria-current="page">Factorización LU</a>
+        <a href="./jacobi.html" class="nav-link">Jacobi</a>
+        <a href="./gauss-seidel.html" class="nav-link">Gauss-Seidel</a>
+        <a href="./newton-raphson.html" class="nav-link">Newton-Raphson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <header class="page-header">
+      <span class="eyebrow">Método directo para sistemas lineales</span>
+      <h1>Factorización LU (Doolittle con pivoteo parcial)</h1>
+      <p class="text-muted">
+        Descompone un sistema lineal cuadrado seleccionando el pivote de mayor magnitud por columna para garantizar estabilidad numérica.
+      </p>
+    </header>
+
+    <section class="card theory-section" aria-labelledby="theory-title">
+      <h2 id="theory-title">Fundamento teórico</h2>
+      <p>
+        Dado un sistema lineal no singular de dimensión <code>n × n</code>, la factorización LU con pivoteo parcial permuta las filas de la matriz
+        mediante una matriz de permutación <code>P</code> para obtener una matriz triangular inferior unitaria <code>L</code> (con unos en su diagonal)
+        y una matriz triangular superior <code>U</code>:
+      </p>
+      <div class="formula-grid">
+        <div class="math-block" data-tex="P \cdot A = L \cdot U">P · A = L · U</div>
+        <div class="math-block" data-tex="L \cdot y = P \cdot b \quad \Longrightarrow \quad U \cdot x = y">L · y = P · b  ⟹  U · x = y</div>
+      </div>
+      <p class="theory-note">
+        Si en alguna etapa el pivote máximo cumple la condición de nulidad relativa respecto a la escala de la matriz, el sistema es singular y no admite solución única.
+      </p>
+    </section>
+
+    <section class="card input-section" aria-labelledby="input-title">
+      <div class="section-header-inline">
+        <div>
+          <h2 id="input-title">Datos de entrada</h2>
+          <p class="text-muted">Acepta números decimales con punto o coma y notación científica (por ejemplo, <code>1,5e-3</code>).</p>
+        </div>
+        <div class="examples-bar" role="group" aria-label="Ejemplos precargados de Factorización LU">
+          <span class="examples-label">Ejemplos:</span>
+          <button type="button" class="btn btn-chip" data-example="standard-2x2">Estándar 2×2</button>
+          <button type="button" class="btn btn-chip" data-example="pivot-3x3">Pivoteo parcial 3×3</button>
+          <button type="button" class="btn btn-chip" data-example="singular-2x2">Matriz singular</button>
+        </div>
+      </div>
+
+      <form id="lu-form" novalidate>
+        <div class="controls-row">
+          <div class="form-group">
+            <label for="matrix-size">Tamaño del sistema (n)</label>
+            <select id="matrix-size" name="matrixSize">
+              <option value="2">2 × 2</option>
+              <option value="3" selected>3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5">5 × 5</option>
+              <option value="6">6 × 6</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="decimals-select">Decimales visibles</label>
+            <select id="decimals-select" name="decimals">
+              <option value="2">2 decimales</option>
+              <option value="3">3 decimales</option>
+              <option value="4">4 decimales</option>
+              <option value="5">5 decimales</option>
+              <option value="6" selected>6 decimales</option>
+              <option value="7">7 decimales</option>
+              <option value="8">8 decimales</option>
+              <option value="9">9 decimales</option>
+              <option value="10">10 decimales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="system-inputs-layout">
+          <div id="matrix-a-container" class="matrix-panel" aria-label="Matriz de coeficientes A"></div>
+          <div id="vector-b-container" class="vector-panel" aria-label="Vector de términos independientes b"></div>
+        </div>
+
+        <div id="form-alerts" class="alerts-stack" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <button type="submit" id="btn-calculate" class="btn btn-primary">Calcular</button>
+          <button type="button" id="btn-clear" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" class="sr-only">Resultados de la Factorización LU</h2>
+
+      <div id="summary-card" class="card summary-card"></div>
+
+      <div id="matrices-output" class="card matrices-output"></div>
+
+      <div id="steps-card" class="card steps-card">
+        <h3>Procedimiento paso a paso por columna</h3>
+        <div id="steps-container" class="accordion-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Factorización LU · Análisis Numérico</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script type="module" src="./js/pages/luPage.js"></script>
+</body>
+</html>

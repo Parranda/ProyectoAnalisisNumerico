@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Métodos Numéricos — Análisis Numérico</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>Métodos Numéricos</strong>
+          <small>Análisis Numérico</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./index.html" class="nav-link active" aria-current="page">Inicio</a>
+        <a href="./lu.html" class="nav-link">Factorización LU</a>
+        <a href="./jacobi.html" class="nav-link">Jacobi</a>
+        <a href="./gauss-seidel.html" class="nav-link">Gauss-Seidel</a>
+        <a href="./newton-raphson.html" class="nav-link">Newton-Raphson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero card">
+      <span class="eyebrow">Laboratorio Interactivo · Análisis Numérico</span>
+      <h1>Resolución numérica de sistemas de ecuaciones</h1>
+      <p class="hero-lead">
+        Explora, ejecuta y compara cuatro algoritmos fundamentales del análisis numérico con desarrollo paso a paso,
+        tablas de iteraciones, gráficas de convergencia y verificación numérica de residuos.
+      </p>
+      <div class="hero-highlights">
+        <span class="badge badge-neutral">Ejemplos en 1 clic</span>
+        <span class="badge badge-neutral">Precisión de 2 a 10 decimales</span>
+        <span class="badge badge-neutral">Soporte de coma decimal</span>
+        <span class="badge badge-neutral">Escala lineal y logarítmica</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="methods-heading" class="section-block">
+      <div class="section-header">
+        <h2 id="methods-heading">Métodos disponibles</h2>
+        <p class="text-muted">Selecciona un método para revisar su teoría, probar casos precargados o ingresar tus propios datos.</p>
+      </div>
+
+      <div class="methods-grid">
+        <article class="card method-card">
+          <div class="method-card-top">
+            <span class="method-tag">Método directo · Lineal</span>
+            <h3>1. Factorización LU</h3>
+            <p>
+              Descomposición de Doolittle con pivoteo parcial (<code>P·A = L·U</code>), sustitución hacia adelante y hacia atrás,
+              seguimiento por columna y detección de matrices singulares.
+            </p>
+          </div>
+          <ul class="method-features">
+            <li>Sistemas de <code>2×2</code> hasta <code>6×6</code></li>
+            <li>Matrices <code>P</code>, <code>L</code>, <code>U</code> y vectores <code>y</code>, <code>x</code></li>
+            <li>Verificación de residuos en norma infinito</li>
+          </ul>
+          <a href="./lu.html" class="btn btn-primary">Abrir Factorización LU</a>
+        </article>
+
+        <article class="card method-card">
+          <div class="method-card-top">
+            <span class="method-tag">Método iterativo · Lineal</span>
+            <h3>2. Método de Jacobi</h3>
+            <p>
+              Aproximación sucesiva simultánea para sistemas lineales <code>A·x = b</code> con diagnóstico de dominancia diagonal
+              estricta por filas y control de error absoluto o relativo.
+            </p>
+          </div>
+          <ul class="method-features">
+            <li>Tabla completa desde <code>k = 0</code></li>
+            <li>Detección automática de divergencia</li>
+            <li>Gráfica de error en escala lineal o logarítmica</li>
+          </ul>
+          <a href="./jacobi.html" class="btn btn-primary">Abrir Método de Jacobi</a>
+        </article>
+
+        <article class="card method-card">
+          <div class="method-card-top">
+            <span class="method-tag">Método iterativo · Comparador</span>
+            <h3>3. Método de Gauss-Seidel</h3>
+            <p>
+              Actualización inmediata de componentes en cada barrido iterativo e integración de un comparador directo lado a lado
+              frente al método de Jacobi.
+            </p>
+          </div>
+          <ul class="method-features">
+            <li>Mismos criterios y validaciones que Jacobi</li>
+            <li>Tarjeta comparativa lado a lado</li>
+            <li>Curvas superpuestas en escala logarítmica</li>
+          </ul>
+          <a href="./gauss-seidel.html" class="btn btn-primary">Abrir Gauss-Seidel</a>
+        </article>
+
+        <article class="card method-card">
+          <div class="method-card-top">
+            <span class="method-tag">Método iterativo · No lineal</span>
+            <h3>4. Newton-Raphson multivariable</h3>
+            <p>
+              Resolución de sistemas no lineales <code>F(x) = 0</code> de 2 a 4 variables mediante derivación simbólica de la matriz
+              Jacobiana y resolución lineal con factorización LU.
+            </p>
+          </div>
+          <ul class="method-features">
+            <li>Jacobiano simbólico renderizado con KaTeX</li>
+            <li>Inspección de <code>J(x)</code> y <code>Δ</code> en cada iteración</li>
+            <li>Control estricto de dominio real finito</li>
+          </ul>
+          <a href="./newton-raphson.html" class="btn btn-primary">Abrir Newton-Raphson</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Proyecto de Análisis Numérico · Sitio estático interactivo con HTML5, CSS3 y JavaScript ES6+.</p>
+    </div>
+  </footer>
+</body>
+</html>

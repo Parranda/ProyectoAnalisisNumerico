@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newton-Raphson No Lineal — Métodos Numéricos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-text">
+          <strong>Métodos Numéricos</strong>
+          <small>Análisis Numérico</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="./index.html" class="nav-link">Inicio</a>
+        <a href="./lu.html" class="nav-link">Factorización LU</a>
+        <a href="./jacobi.html" class="nav-link">Jacobi</a>
+        <a href="./gauss-seidel.html" class="nav-link">Gauss-Seidel</a>
+        <a href="./newton-raphson.html" class="nav-link active" aria-current="page">Newton-Raphson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <header class="page-header">
+      <span class="eyebrow">Sistemas de ecuaciones no lineales</span>
+      <h1>Método de Newton-Raphson Multivariable</h1>
+      <p class="text-muted">
+        Linealiza localmente un sistema no lineal mediante su matriz Jacobiana simbólica y resuelve el incremento en cada paso con factorización LU.
+      </p>
+    </header>
+
+    <section class="card theory-section" aria-labelledby="theory-title">
+      <h2 id="theory-title">Fundamento teórico</h2>
+      <p>
+        Para hallar un vector raíz tal que <code>F(x) = 0</code>, en cada iteración se construye la matriz Jacobiana de derivadas parciales
+        y se resuelve el sistema lineal del incremento:
+      </p>
+      <div class="formula-grid">
+        <div class="math-block" data-tex="J\bigl(x^{(k-1)}\bigr) \cdot \Delta^{(k)} = -F\bigl(x^{(k-1)}\bigr), \qquad x^{(k)} = x^{(k-1)} + \Delta^{(k)}">J(x^(k-1)) · Δ^(k) = -F(x^(k-1)),   x^(k) = x^(k-1) + Δ^(k)</div>
+        <div class="math-block" data-tex="J_{ij}(x) = \frac{\partial f_i}{\partial x_j}(x)">J_{ij}(x) = ∂f_i / ∂x_j</div>
+      </div>
+      <p class="theory-note">
+        Cerca de una raíz simple con Jacobiano no singular, el método exhibe convergencia cuadrática, pero requiere una aproximación inicial adecuada dentro del dominio real de las funciones.
+      </p>
+    </section>
+
+    <section class="card input-section" aria-labelledby="input-title">
+      <div class="section-header-inline">
+        <div>
+          <h2 id="input-title">Datos de entrada</h2>
+          <p class="text-muted">Define entre 2 y 4 ecuaciones igualadas a cero empleando las variables fijas <code>x, y, z, w</code>.</p>
+        </div>
+        <div class="examples-bar" role="group" aria-label="Ejemplos precargados de Newton-Raphson">
+          <span class="examples-label">Ejemplos:</span>
+          <button type="button" class="btn btn-chip" data-example="quad-2x2">Sistema cuadrático</button>
+          <button type="button" class="btn btn-chip" data-example="ln-2x2">Con ln(x)</button>
+          <button type="button" class="btn btn-chip" data-example="singular-2x2">Jacobiano singular</button>
+          <button type="button" class="btn btn-chip" data-example="domain-div-2x2">Divergencia por dominio</button>
+        </div>
+      </div>
+
+      <form id="newton-form" novalidate>
+        <div class="controls-row">
+          <div class="form-group">
+            <label for="system-size">Número de variables (n)</label>
+            <select id="system-size" name="systemSize">
+              <option value="2" selected>2 variables (x, y)</option>
+              <option value="3">3 variables (x, y, z)</option>
+              <option value="4">4 variables (x, y, z, w)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tol-input">Tolerancia (tol)</label>
+            <input type="text" id="tol-input" name="tolerance" inputmode="decimal" value="1e-6" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="max-iter-input">Máx. iteraciones</label>
+            <input type="number" id="max-iter-input" name="maxIter" min="1" max="1000" step="1" value="50">
+          </div>
+
+          <div class="form-group">
+            <label for="decimals-select">Decimales visibles</label>
+            <select id="decimals-select" name="decimals">
+              <option value="2">2 decimales</option>
+              <option value="3">3 decimales</option>
+              <option value="4">4 decimales</option>
+              <option value="5">5 decimales</option>
+              <option value="6" selected>6 decimales</option>
+              <option value="7">7 decimales</option>
+              <option value="8">8 decimales</option>
+              <option value="9">9 decimales</option>
+              <option value="10">10 decimales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="newton-inputs-layout">
+          <div class="functions-panel">
+            <div id="functions-container" class="functions-list" aria-label="Funciones del sistema no lineal"></div>
+            <aside class="syntax-guide" aria-label="Guía rápida de sintaxis matemática">
+              <strong>Guía de sintaxis:</strong>
+              <span>Potencias: <code>x^2</code></span>
+              <span>Producto implícito o explícito: <code>2x</code>, <code>x*y</code></span>
+              <span>Funciones: <code>sin(x)</code>, <code>cos(x)</code>, <code>exp(x)</code>, <code>ln(x)</code>, <code>sqrt(x)</code></span>
+              <span>Constantes: <code>pi</code>, <code>e</code> (usa punto decimal <code>0.5</code> en las fórmulas)</span>
+            </aside>
+          </div>
+
+          <div id="vector-x0-container" class="vector-panel" aria-label="Vector inicial x0"></div>
+        </div>
+
+        <div id="form-alerts" class="alerts-stack" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <button type="submit" id="btn-calculate" class="btn btn-primary">Calcular</button>
+          <button type="button" id="btn-clear" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+      <h2 id="results-title" class="sr-only">Resultados de Newton-Raphson</h2>
+
+      <div id="summary-card" class="card summary-card"></div>
+
+      <div id="jacobian-card" class="card jacobian-card" hidden>
+        <h3>Matriz Jacobiana simbólica J(x)</h3>
+        <div id="jacobian-symbolic-output" class="math-block math-scroll"></div>
+      </div>
+
+      <div id="table-card" class="card">
+        <h3>Tabla de iteraciones</h3>
+        <p class="text-muted table-hint">Haz clic en cualquier iteración desde <code>k = 1</code> para desplegar el Jacobiano evaluado y el vector de incremento <code>Δ</code>.</p>
+        <div id="iterations-table-container" class="table-scroll-container"></div>
+      </div>
+
+      <div id="chart-card" class="card">
+        <div class="section-header-inline">
+          <h3>Convergencia de normas por iteración</h3>
+          <button type="button" id="btn-scale-toggle" class="btn btn-secondary btn-sm">Cambiar a escala logarítmica</button>
+        </div>
+        <p id="chart-notice" class="chart-notice" hidden></p>
+        <p id="chart-empty-message" class="empty-state" hidden></p>
+        <div id="chart-wrapper" class="chart-wrapper">
+          <canvas id="convergence-chart" aria-label="Gráfica de convergencia de Newton-Raphson"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Método de Newton-Raphson · Análisis Numérico</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="./js/pages/newtonRaphsonPage.js"></script>
+</body>
+</html>
