@@ -40,14 +40,15 @@ Lista de verificación ordenada secuencialmente por fases a partir de `spec.md`.
 - [x] **4.2 Controlador Newton-Raphson (`js/pages/newtonRaphsonPage.js`):** conectar `newton-raphson.html`, incluir guía de sintaxis, leer funciones sin normalizar comas, cargar los **4 ejemplos precargados** (sistema cuadrático, con `ln(x)`, Jacobiano singular y divergencia por dominio `ln(x)`, `y - 1` con $x^{(0)} = [10, 1]$), renderizar el Jacobiano simbólico en KaTeX, mostrar tabla con acordeón/desplegable por iteración $k \ge 1$ para `jacobianUsed` y `delta`, y gráfica dual de $\lVert \Delta \rVert_\infty$ y $\lVert F(x) \rVert_\infty$.
 
 ## Fase 5: Revisión final, despliegue y documentación
+Nota IMPORTANTE: Todo lo que necesite github debes de guíar al usuario ya que no se te dará acceso, por lo tanto, no intentes subir el proyecto a github ya que no lo harás.
 
-- [ ] **5.1 Pruebas funcionales en navegador local:** ejecutar la app sobre servidor estático (`Live Server` o `npx serve .`) y comprobar:
+- [x] **5.1 Pruebas funcionales en navegador local:** ejecutar la app sobre servidor estático (`Live Server` o `npx serve .`) y comprobar:
   - Los 11 ejemplos precargados de la sección 5 de `spec.md`, verificando especialmente el cuarto ejemplo de Newton (`ln(x)`, `y - 1` en $[10, 1]$) para confirmar `'diverged'` por dominio en $k = 1$ (`iterations = 0`) y el mensaje de $0$ puntos graficables.
   - Entradas con coma decimal (`1,5e-3`) en campos numéricos y rechazo correcto de entradas malformadas (`1.200,5`, celdas vacías, sintaxis inválida en Newton).
   - Cambio del selector de decimales sin recalcular ni mostrar `"-0.000000"`.
   - Uso cómodo y legible en pantalla móvil y escritorio.
 - [ ] **5.2 Auditoría de rutas y despliegue en GitHub Pages:**
-  - Revisar todos los HTML, CSS e `import` para confirmar que no queden rutas absolutas (`/...`), solo relativas (`./css/...`, `./js/...`) compatibles con la subruta `/nombre-repo/`.
+  - Revisar todos los HTML, CSS e `import` para confirmar que no queden rutas absolutas (`/...`), solo relativas (`./css/...`, `./js/...`) compatibles con la subruta `/nombre-repo/`. *(Auditoría local completada; pendiente activar despliegue en GitHub).*
   - Crear un repositorio **público** en GitHub y subir el proyecto verificando que `index.html`, `css/` y `js/` queden directamente en la raíz (no dentro de una subcarpeta).
   - Ir a **Settings → Pages → Build and deployment**, elegir **Source: Deploy from a branch**, seleccionar la rama `main` y la carpeta `/ (root)`, y hacer clic en **Save**.
   - Confirmar en la pestaña **Actions** que el workflow `pages-build-deployment` finalice en verde. *(Alternativa si el repositorio debe ser privado: conectar el repo a Netlify o Vercel dejando el comando de build vacío y el directorio de publicación en `.`, o subir la carpeta con Netlify Drop).*
@@ -55,7 +56,7 @@ Lista de verificación ordenada secuencialmente por fases a partir de `spec.md`.
   - Abrir el enlace generado en **Settings → Pages** (`tu-usuario.github.io/nombre-repo/`).
   - Recorrer las 4 páginas con DevTools abierto en **Console** y **Network**, ejecutando al menos un ejemplo precargado por método.
   - Confirmar que HTML, CSS, módulos JS y librerías CDN respondan `200`, sin errores `404` ni fallos de carga de módulos.
-- [ ] **5.4 Documentación final (`README.md`):**
+- [x] **5.4 Documentación final (`README.md`):**
   - Colocar en la parte superior la URL pública verificada de GitHub Pages como vía principal para abrir el proyecto.
   - Agregar una advertencia visible de que abrir los archivos `.html` con doble clic (`file://`) no funciona por restricciones de ES Modules y explicar cómo ejecutarlo en local con servidor estático (`Live Server` o `npx serve .`).
-  - Resumir brevemente los 4 métodos implementados y hacer `commit`/`push` final.
+  - Resumir brevemente los 4 métodos implementados y hacer `commit`/`push` final. *(Archivo `README.md` redactado; pendiente `commit`/`push` final por parte del usuario).*
